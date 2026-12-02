@@ -88,14 +88,14 @@ export default {
    "duo": "enjd2t",
    "voice": true,
    "focus": [
-    "can",
-    "v:animals",
+    "be",
     "v:food",
     "v:colors",
     "v:numbers",
     "v:toys",
     "v:sports",
-    "v:l_1mmih6x"
+    "v:l_1mmih6x",
+    "have_got"
    ],
    "grammarShare": 0.3
   },
@@ -103,14 +103,14 @@ export default {
    "duo": "eiihyz",
    "voice": true,
    "focus": [
-    "can",
-    "v:animals",
+    "be",
     "v:colors",
     "v:numbers",
     "v:toys",
     "v:food",
     "v:l_1mmih6x",
-    "v:sports"
+    "v:sports",
+    "have_got"
    ],
    "noReading": true,
    "easy": true,
@@ -244,14 +244,14 @@ export default {
    "duo": null,
    "voice": true,
    "focus": [
-    "can",
-    "v:animals",
+    "be",
     "v:food",
     "v:colors",
     "v:numbers",
     "v:toys",
     "v:sports",
-    "v:l_1mmih6x"
+    "v:l_1mmih6x",
+    "have_got"
    ],
    "grammarShare": 0.3,
    "tester": true,
@@ -261,14 +261,14 @@ export default {
    "duo": null,
    "voice": true,
    "focus": [
-    "can",
-    "v:animals",
+    "be",
     "v:colors",
     "v:numbers",
     "v:toys",
     "v:food",
     "v:l_1mmih6x",
-    "v:sports"
+    "v:sports",
+    "have_got"
    ],
    "noReading": true,
    "easy": true,

@@ -110,6 +110,26 @@ export default {
     "life",
     "życie",
     "❤️"
+   ],
+   [
+    "stocking",
+    "skarpeta świąteczna",
+    "🧦"
+   ],
+   [
+    "sleigh",
+    "sanie",
+    "🛷"
+   ],
+   [
+    "chimney",
+    "komin",
+    "🏠"
+   ],
+   [
+    "reindeer",
+    "renifer",
+    "🦌"
    ]
   ]
  }
