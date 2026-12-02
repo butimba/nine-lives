@@ -55,7 +55,7 @@ export const SKINS = [
     colors: { fur: "#e8434f", belly: "#ffffff", stripe: "#a82848", ear: "#ffffff", eye: "#1d1d2b", nose: "#ff9aa8" } },
   { id: "lights", name: "Lightbulb Cat", rarity: "epic", source: "event:winter", price: 800, chest: true, pattern: "none", fx: ["lights"],
     colors: { fur: "#3a3352", belly: "#5a5076", stripe: "#2a2440", ear: "#ffd23f", eye: "#ffe96b", nose: "#ff5d8f" } },
-  { id: "xmastree", name: "Christmas Tree Cat", rarity: "epic", source: "event:winter", price: 750, pattern: "none", fx: ["xmastree"],
+  { id: "xmastree", name: "Christmas Tree Cat", rarity: "legendary", source: "event:winter", price: 750, pattern: "none", fx: ["xmastree"],
     colors: { fur: "#2f8f4a", belly: "#5ac46a", stripe: "#1f6a34", ear: "#ffd23f", eye: "#ffd23f", nose: "#e8434f" } },
   { id: "snowman", name: "Snowman Cat", rarity: "rare", source: "event:winter", price: 400, pattern: "none", fx: ["snowman"],
     colors: { fur: "#f4f8ff", belly: "#ffffff", stripe: "#d0dcef", ear: "#cfe0f5", eye: "#1d1d2b", nose: "#ff8a1f" } },

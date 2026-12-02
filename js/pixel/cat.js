@@ -347,7 +347,7 @@ function buildSkin(skinId) {
   if (catCache.has(skinId)) return catCache.get(skinId);
   const custom = customHook && String(skinId).startsWith('custom:') ? customHook(skinId) : null;
   const skin = custom ? custom.skin : skinById(skinId);
-  const fx = skin.fx || [];
+  const fx = skin.rarity === 'legendary' ? [...(skin.fx || []), 'aura'] : (skin.fx || []);
   const map = slotColors(skin);
   const variants = fx.includes('rainbow') ? 12 : fx.includes('ghost') ? 2 : 1; // rainbow = hue cycle, ghost = wave phase
   const sprites = [];
@@ -409,7 +409,7 @@ export function getCat(skinId = 'ginger', hatId = 'none') {
       if (rec.fx.includes('ghost') && !silhouette) y = y - 1 - Math.round(Math.sin(t * 2.5) * 1.5) * scale;
       const ghost = rec.fx.includes('ghost') && !silhouette && !flash;
       const a = alpha * (ghost ? 0.8 + 0.08 * Math.sin(t * 3) : 1);
-      const fxo = { ctx, x, y, t, scale, flip, fi, rec, spr, anchor: spr.anchor };
+      const fxo = { ctx, x, y, t, scale, flip, fi, rec, spr, anchor: spr.anchor, anim };
       if (!silhouette && !flash) paintFxAnim(rec.fx, fxo, 'back');
       drawSprite(ctx, spr, fi, x, y, { scale, flip, alpha: a, flash, silhouette });
       if (!silhouette && !flash) paintFxAnim(rec.fx, fxo, 'front');

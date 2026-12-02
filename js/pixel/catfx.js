@@ -312,6 +312,34 @@ function sparkle(o, gx, gy, size, col = '#fff1a8') {
   if (size >= 1) { P(o, gx - 1, gy, col); P(o, gx + 1, gy, col); P(o, gx, gy - 1, col); P(o, gx, gy + 1, col); }
   if (size >= 2) { P(o, gx - 2, gy, col); P(o, gx + 2, gy, col); P(o, gx, gy - 2, col); P(o, gx, gy + 2, col); }
 }
+// body box of the current frame (sprite coords), cached per frame
+function bbox(o) {
+  const rec = o.rec; rec._bb = rec._bb || [];
+  if (!rec._bb[o.fi]) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const [x, y] of rec.furMask[o.fi]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    rec._bb[o.fi] = { x0, x1, y0, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+  }
+  return rec._bb[o.fi];
+}
+// empty pixels 1..2 px around the silhouette (glow ring), cached per frame
+function halo(o) {
+  const rec = o.rec; rec._halo = rec._halo || [];
+  if (!rec._halo[o.fi]) {
+    const g = rec.sprites[0].grids[o.fi], w = rec.sprites[0].w, h = g.length / w, out = [[], []];
+    const on = (x, y) => x >= 0 && y >= 0 && x < w && y < h && g[y * w + x];
+    for (let y = -2; y < h + 2; y++) for (let x = -2; x < w + 2; x++) {
+      if (on(x, y)) continue;
+      let d = 9;
+      for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) if (on(x + i, y + j)) d = Math.min(d, Math.max(Math.abs(i), Math.abs(j)));
+      if (d <= 2) out[d - 1].push([x, y]);
+    }
+    rec._halo[o.fi] = out;
+  }
+  return rec._halo[o.fi];
+}
+const auraCol = (o, k = 0) => o.rec.fx.includes('rainbow') ? `hsl(${(o.t * 120 + k * 60) % 360},90%,65%)` : (o.rec.skin.aura || '#ffd23f');
+
 const hp = (o, X, Y) => { const f = o.rec.frames[o.fi]; return [f.hx + X + o.rec.ox, f.hy + Y + o.rec.oy]; };
 
 const ANIM = {
@@ -479,7 +507,38 @@ const ANIM = {
       if (ph < 0.35) sparkle(o, gx, gy, ph < 0.12 || ph > 0.24 ? 0 : 1, '#ffd23f');
     });
   },
-  rainbow(o, layer) { ANIM.golden(o, layer); },
+  rainbow(o, layer) {
+    ANIM.golden(o, layer);
+    if (layer !== 'back' || o.anim !== 'jump') return;
+    // nyan-style rainbow trail behind the jumping cat (wavy stripes, scrolling)
+    const b = bbox(o), cols = ['#ff3b4f', '#ffa04d', '#ffe14d', '#3ad65a', '#3b9bff', '#9b5bff'];
+    const ctx = o.ctx, a = ctx.globalAlpha, x0 = b.x0 + 6, len = 26, y0 = Math.round(b.cy) - 3;
+    for (let d = 0; d < len; d++) {
+      const wave = Math.floor((d + o.t * 24) / 4) % 2;
+      ctx.globalAlpha = a * Math.min(1, (len - d) / 10);
+      cols.forEach((c, k) => P(o, x0 - d, y0 + k + wave, c));
+    }
+    ctx.globalAlpha = a;
+  },
+  // legendary skins: glowing halo + stars orbiting the cat (behind on the far side, in front on the near side)
+  aura(o, layer) {
+    const ctx = o.ctx, a = ctx.globalAlpha;
+    if (layer === 'back') {
+      const [r1, r2] = halo(o), k = 0.5 + 0.5 * Math.sin(o.t * 3);
+      ctx.globalAlpha = a * (0.3 + 0.25 * k); for (const [x, y] of r1) P(o, x, y, auraCol(o));
+      ctx.globalAlpha = a * (0.1 + 0.12 * k); for (const [x, y] of r2) P(o, x, y, auraCol(o, 1));
+      ctx.globalAlpha = a;
+    }
+    const b = bbox(o), rx = (b.x1 - b.x0) / 2 + 5, ry = (b.y1 - b.y0) / 2 * 0.45 + 2;
+    for (let i = 0; i < 3; i++) {
+      const ang = o.t * 1.6 + i * Math.PI * 2 / 3, front = Math.sin(ang) > 0;
+      if (front !== (layer === 'front')) continue;
+      const gx = Math.round(b.cx + Math.cos(ang) * rx), gy = Math.round(b.cy + 2 + Math.sin(ang) * ry);
+      if (!front) ctx.globalAlpha = a * 0.6;
+      sparkle(o, gx, gy, Math.floor(o.t * 4 + i) % 3 === 0 ? 0 : 1, auraCol(o, i));
+      ctx.globalAlpha = a;
+    }
+  },
   moon(o, layer) {
     if (layer !== 'front') return;
     // small crescent moon floating above the head
