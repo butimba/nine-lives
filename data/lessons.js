@@ -43,6 +43,16 @@ export default {
     "adorable",
     "przeuroczy",
     "😍"
+   ],
+   [
+    "broken",
+    "złamany",
+    "🩹"
+   ],
+   [
+    "cast",
+    "gips",
+    "🦴"
    ]
   ]
  },

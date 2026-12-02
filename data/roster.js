@@ -7,10 +7,12 @@ export default {
    "voice": false,
    "subjects": "3s",
    "focus": [
+    "have_got",
     "be",
     "ps_3s",
     "plural",
-    "v:l_pzpi3g"
+    "v:l_pzpi3g",
+    "can"
    ],
    "gifts": [
     "skin:shrimp"
@@ -162,10 +164,12 @@ export default {
    "voice": false,
    "subjects": "3s",
    "focus": [
+    "have_got",
     "be",
     "ps_3s",
     "plural",
-    "v:l_pzpi3g"
+    "v:l_pzpi3g",
+    "can"
    ],
    "path": [
     "ps_3s",
