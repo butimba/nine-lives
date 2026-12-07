@@ -53,6 +53,16 @@ export default {
     "cast",
     "gips",
     "🦴"
+   ],
+   [
+    "crisps",
+    "chipsy",
+    "🥔"
+   ],
+   [
+    "bedroom",
+    "sypialnia",
+    "🛏️"
    ]
   ]
  },
