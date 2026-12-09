@@ -63,6 +63,11 @@ export default {
     "bedroom",
     "sypialnia",
     "🛏️"
+   ],
+   [
+    "purchase",
+    "kupić",
+    "🛒"
    ]
   ]
  },

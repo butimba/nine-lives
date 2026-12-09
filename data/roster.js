@@ -7,8 +7,8 @@ export default {
    "voice": false,
    "subjects": "3s",
    "focus": [
-    "have_got",
     "be",
+    "have_got",
     "ps_3s",
     "plural",
     "v:l_pzpi3g",
@@ -164,8 +164,8 @@ export default {
    "voice": false,
    "subjects": "3s",
    "focus": [
-    "have_got",
     "be",
+    "have_got",
     "ps_3s",
     "plural",
     "v:l_pzpi3g",
