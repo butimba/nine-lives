@@ -155,6 +155,26 @@ export default {
     "reindeer",
     "renifer",
     "🦌"
+   ],
+   [
+    "sparkle",
+    "iskierka, brokat",
+    "✨"
+   ],
+   [
+    "band",
+    "zespół",
+    "🎸"
+   ],
+   [
+    "cymbals",
+    "cymbałki",
+    "🥁"
+   ],
+   [
+    "flute",
+    "flet",
+    "🎶"
    ]
   ]
  }
