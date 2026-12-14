@@ -11,8 +11,8 @@ export default {
     "have_got",
     "ps_3s",
     "plural",
-    "v:l_pzpi3g",
-    "can"
+    "can",
+    "v:l_pzpi3g"
    ],
    "gifts": [
     "skin:shrimp"
@@ -168,8 +168,8 @@ export default {
     "have_got",
     "ps_3s",
     "plural",
-    "v:l_pzpi3g",
-    "can"
+    "can",
+    "v:l_pzpi3g"
    ],
    "path": [
     "ps_3s",

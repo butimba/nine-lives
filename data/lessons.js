@@ -68,7 +68,57 @@ export default {
     "purchase",
     "kupić",
     "🛒"
+   ],
+   [
+    "sledge",
+    "sanki",
+    "🛷"
+   ],
+   [
+    "snowboard",
+    "snowboard",
+    "🏂"
+   ],
+   [
+    "ski",
+    "narta, jeździć na nartach",
+    "🎿"
    ]
+  ],
+  "sentences": [
+   {
+    "id": "s5aodfl",
+    "full": "Is the snow white?",
+    "answer": "Is",
+    "wrong": [
+     "Am",
+     "Are"
+    ],
+    "tag": "be_agreement",
+    "s3": true
+   },
+   {
+    "id": "s1ny0phg",
+    "full": "Are the boots big?",
+    "answer": "Are",
+    "wrong": [
+     "Am",
+     "Is"
+    ],
+    "tag": "be_agreement",
+    "s3": false
+   },
+   {
+    "id": "swyzc2s",
+    "full": "The hill is very high.",
+    "answer": "is",
+    "wrong": [
+     "am",
+     "are"
+    ],
+    "tag": "be_agreement",
+    "s3": true
+   }
   ]
  },
  "l_ipk3tp": {
