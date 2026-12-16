@@ -83,7 +83,33 @@ export default {
     "ski",
     "narta, jeździć na nartach",
     "🎿"
+   ],
+   [
+    "ornament",
+    "ozdoba",
+    "🎄"
+   ],
+   [
+    "earmuffs",
+    "nauszniki",
+    "🎧"
+   ],
+   [
+    "wreath",
+    "wieniec",
+    "💐"
+   ],
+   [
+    "evade",
+    "unikać",
+    "🏃"
    ]
+  ],
+  "review": [
+   "scarf",
+   "socks",
+   "coat",
+   "gloves"
   ],
   "sentences": [
    {
@@ -159,6 +185,31 @@ export default {
     "get dressed",
     "ubierać się",
     "👕"
+   ],
+   [
+    "country",
+    "kraj",
+    "🌍"
+   ],
+   [
+    "afraid",
+    "przestraszony",
+    "😨"
+   ],
+   [
+    "alligator",
+    "aligator",
+    "🐊"
+   ],
+   [
+    "once",
+    "raz",
+    "1️⃣"
+   ],
+   [
+    "twice",
+    "dwa razy",
+    "2️⃣"
    ]
   ]
  },
